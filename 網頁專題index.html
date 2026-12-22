@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心情／情境歌單與曲風配對器｜完整版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f5ff;
+      --bg-blob-1: rgba(79, 70, 229, 0.16);
+      --bg-blob-2: rgba(139, 92, 246, 0.15);
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --text-main: #1e1b4b;
+      --text-sub: #4c5277;
+      --accent: #4f46e5;
+      --accent-soft: #e0e7ff;
+      --border: #d8dcf8;
+      --ring: rgba(79, 70, 229, 0.22);
+    }
+
+    body[data-mood="study"] { --bg-page: #f4f5ff; --bg-blob-1: rgba(79, 70, 229, 0.16); --bg-blob-2: rgba(139, 92, 246, 0.16); --surface: #ffffff; --surface-soft: #eef2ff; --text-main: #1e1b4b; --text-sub: #4c5277; --accent: #4f46e5; --accent-soft: #e0e7ff; --border: #d8dcf8; --ring: rgba(79, 70, 229, 0.22); }
+    body[data-mood="rain"] { --bg-page: #f1f6fa; --bg-blob-1: rgba(59, 130, 246, 0.16); --bg-blob-2: rgba(100, 116, 139, 0.16); --surface: #ffffff; --surface-soft: #e6eff6; --text-main: #0f2942; --text-sub: #4b657d; --accent: #2563eb; --accent-soft: #dbeafe; --border: #cfe0ee; --ring: rgba(37, 99, 235, 0.2); }
+    body[data-mood="walk"] { --bg-page: #f2fbf7; --bg-blob-1: rgba(16, 185, 129, 0.16); --bg-blob-2: rgba(45, 212, 191, 0.15); --surface: #ffffff; --surface-soft: #dcfce7; --text-main: #0f3328; --text-sub: #3f6358; --accent: #0d9488; --accent-soft: #ccfbf1; --border: #c5e8de; --ring: rgba(13, 148, 136, 0.2); }
+    body[data-mood="sprint"] { --bg-page: #fff7f3; --bg-blob-1: rgba(249, 115, 22, 0.17); --bg-blob-2: rgba(239, 68, 68, 0.14); --surface: #ffffff; --surface-soft: #ffedd5; --text-main: #3b170c; --text-sub: #6b4436; --accent: #ea580c; --accent-soft: #fed7aa; --border: #f8d4be; --ring: rgba(234, 88, 12, 0.22); }
+    body[data-mood="party"] { --bg-page: #fdf4ff; --bg-blob-1: rgba(217, 70, 239, 0.16); --bg-blob-2: rgba(244, 114, 182, 0.16); --surface: #ffffff; --surface-soft: #fae8ff; --text-main: #3b0d44; --text-sub: #6e3d78; --accent: #c026d3; --accent-soft: #f5d0fe; --border: #f0ccf8; --ring: rgba(192, 38, 211, 0.22); }
+    body[data-mood="healing"] { --bg-page: #fff5f7; --bg-blob-1: rgba(244, 63, 94, 0.15); --bg-blob-2: rgba(251, 146, 60, 0.14); --surface: #ffffff; --surface-soft: #ffe4e6; --text-main: #4c1120; --text-sub: #7c3b4c; --accent: #e11d48; --accent-soft: #fecdd3; --border: #fbcfe8; --ring: rgba(225, 29, 72, 0.2); }
+    body[data-mood="morning"] { --bg-page: #fffbeb; --bg-blob-1: rgba(245, 158, 11, 0.18); --bg-blob-2: rgba(56, 189, 248, 0.15); --surface: #ffffff; --surface-soft: #fef3c7; --text-main: #422006; --text-sub: #785527; --accent: #d97706; --accent-soft: #fde68a; --border: #fde68a; --ring: rgba(217, 119, 6, 0.22); }
+    body[data-mood="emo"] { --bg-page: #f3f4fa; --bg-blob-1: rgba(99, 102, 241, 0.16); --bg-blob-2: rgba(55, 65, 81, 0.16); --surface: #ffffff; --surface-soft: #e0e7ff; --text-main: #1e2238; --text-sub: #4b5563; --accent: #4338ca; --accent-soft: #c7d2fe; --border: #cbd5e1; --ring: rgba(67, 56, 202, 0.22); }
+    body[data-mood="cafe"] { --bg-page: #faf5f0; --bg-blob-1: rgba(180, 83, 9, 0.15); --bg-blob-2: rgba(161, 98, 7, 0.14); --surface: #ffffff; --surface-soft: #f5ebe0; --text-main: #3a2314; --text-sub: #6f4e37; --accent: #92400e; --accent-soft: #e6ccb2; --border: #e6ccb2; --ring: rgba(146, 64, 14, 0.2); }
+    body[data-mood="roadtrip"] { --bg-page: #eff8ff; --bg-blob-1: rgba(14, 165, 233, 0.17); --bg-blob-2: rgba(249, 115, 22, 0.14); --surface: #ffffff; --surface-soft: #e0f2fe; --text-main: #0c2d48; --text-sub: #3b6282; --accent: #0284c7; --accent-soft: #bae6fd; --border: #bae6fd; --ring: rgba(2, 132, 199, 0.22); }
+    body[data-mood="exam"] { --bg-page: #f1faf9; --bg-blob-1: rgba(20, 184, 166, 0.16); --bg-blob-2: rgba(129, 140, 248, 0.14); --surface: #ffffff; --surface-soft: #ccfbf1; --text-main: #113432; --text-sub: #3f6663; --accent: #0f766e; --accent-soft: #99f6e4; --border: #b2e5df; --ring: rgba(15, 118, 110, 0.2); }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-blob-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, var(--bg-blob-2) 0%, transparent 48%);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+
+    .themed-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px -12px var(--ring);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    .themed-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .themed-accent-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.25s ease;
+    }
+
+    .themed-accent-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .themed-pill-active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px -6px var(--ring);
+    }
+
+    .themed-soft-badge {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body data-mood="emo" class="antialiased">
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold themed-soft-badge">
+        <span>🎧</span>
+        <span>心情／情境歌單配對器 · GitHub Pages 單檔版</span>
+      </span>
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <button
+          id="btn-ambient"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold bg-white/90 text-[var(--text-main)] border border-[var(--border)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+          aria-pressed="false"
+        >
+          <span id="ambient-icon">🔇</span>
+          <span id="ambient-label">氛圍音：關閉</span>
+        </button>
+        <div class="text-[var(--text-sub)] bg-white/85 px-3.5 py-1.5 rounded-full border border-[var(--border)]">
+          <span>已收藏歌單：</span>
+          <strong id="saved-count-badge" class="text-[var(--accent)]">0 首</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-3xl p-6 sm:p-8">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+        心情／情境歌單與曲風配對器
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--text-sub)] max-w-2xl leading-relaxed">
+        先選心情或情境（共 11 種），再挑中文歌、英文歌、純音樂或演奏曲風格；每批顯示 <strong>10 首</strong>貼合情境的推薦歌單。
+      </p>
+
+      <div class="mt-6">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-sub)] mb-2.5">
+          Step 1 · 選擇現在的心情或情境（11 種）
+        </label>
+        <div id="mood-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <div class="mt-5">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-sub)] mb-2.5">
+          Step 2 · 選擇音樂風格／語言類別
+        </label>
+        <div id="genre-buttons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+        <div class="text-xs sm:text-sm text-[var(--text-sub)]">
+          目前選擇：<strong id="selection-summary" class="text-[var(--text-main)]">🌙 深夜emo × 全部</strong>
+          <span id="pending-change-badge" class="hidden ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+            條件已變更，請按「開始配對歌單」更新
+          </span>
+        </div>
+        <button
+          id="btn-generate"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm sm:text-base font-extrabold themed-accent-btn shadow-md cursor-pointer"
+        >
+          <span>✨</span>
+          <span>開始配對歌單</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section class="lg:col-span-8 space-y-5">
+      <div id="result-header-card" class="themed-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="current-mood-emoji" class="text-2xl">🌙</span>
+              <h2 id="current-mood-title" class="text-xl sm:text-2xl font-extrabold">深夜emo</h2>
+              <span id="current-genre-tag" class="text-xs font-bold px-2.5 py-1 rounded-full themed-soft-badge">全部</span>
+              <span id="current-set-label" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--surface-soft)] text-[var(--text-sub)]">
+                第 1 組推薦
+              </span>
+            </div>
+            <p id="current-vibe" class="text-sm sm:text-base text-[var(--text-sub)] leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              id="btn-shuffle"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-bold themed-accent-btn cursor-pointer"
+            >
+              <span>🔀</span>
+              <span>換一組</span>
+            </button>
+            <button
+              id="btn-copy"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-bold bg-[var(--surface-soft)] text-[var(--accent)] border border-[var(--border)] hover:brightness-95 transition cursor-pointer"
+            >
+              <span>📋</span>
+              <span>一鍵複製推薦文字</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div>
+            <span class="text-[var(--text-sub)]">曲風方向：</span>
+            <strong id="current-genre-direction" class="text-[var(--text-main)]"></strong>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="ambient-status-note" class="text-[var(--text-sub)]">內建雨聲／Lo-fi 墊底音支援台上示範</span>
+            <span id="copy-feedback" class="text-emerald-600 font-semibold hidden">✓ 已複製到剪貼簿！</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <aside class="lg:col-span-4 themed-card rounded-3xl p-6 lg:sticky lg:top-6">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold flex items-center gap-2">
+          <span>💛</span>
+          <span>我的收藏歌單</span>
+        </h2>
+        <div class="flex items-center gap-2">
+          <button id="btn-copy-favorites" type="button" class="text-xs font-bold text-[var(--accent)] hover:underline hidden cursor-pointer">複製全部</button>
+          <button id="btn-clear-favorites" type="button" class="text-xs font-semibold text-rose-500 hover:underline hidden cursor-pointer">清空</button>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--text-sub)] mb-3">
+        點擊歌單卡片上的愛心即可收藏，資料會自動保存在瀏覽器 localStorage。
+      </p>
+      <div id="fav-copy-feedback" class="text-xs text-emerald-600 font-semibold mb-2 hidden">✓ 已複製全部收藏！</div>
+      <div id="favorites-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
+    </aside>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="themed-card rounded-3xl p-5 sm:p-6 text-xs sm:text-sm text-[var(--text-sub)] leading-relaxed">
+      <strong class="text-[var(--text-main)]">GitHub Pages 上傳說明：</strong>
+      將此檔存為 <code class="px-1.5 py-0.5 rounded bg-[var(--surface-soft)] text-[var(--accent)]">index.html</code> 推送到 GitHub 儲存庫後，於 <strong>Settings → Pages</strong> 選擇分支即可啟用。
+    </div>
+  </footer>
+
+  <script>
+    const STYLES = ["全部", "中文歌", "英文歌", "純音樂", "演奏曲"];
+    const PAGE_SIZE = 10;
+    const STORAGE_KEY = "mood_music_matcher_github_v1";
+
+    const COMMON_POOL = {
+      "中文歌": [
+        { title: "晴天", artist: "周杰倫", reason: "陪伴感極高的中文經典。", time: "日常" },
+        { title: "稻香", artist: "周杰倫", reason: "放鬆情緒的中文旋律。", time: "日常" },
+        { title: "夜空中最亮的星", artist: "逃跑計畫", reason: "穩定推進的中文代表作。", time: "夜晚" },
+        { title: "知足", artist: "五月天", reason: "溫柔安定的中文合唱曲。", time: "靜心" },
+        { title: "小幸運", artist: "田馥甄", reason: "乾淨好聽的中文青春曲。", time: "通勤" },
+        { title: "告白氣球", artist: "周杰倫", reason: "輕快明亮的中文節奏。", time: "白天" },
+        { title: "烏梅子醬", artist: "李榮浩", reason: "順耳不搶戲的中文小品。", time: "午後" },
+        { title: "刻在我心底的名字", artist: "盧廣仲", reason: "留白感十足的中文旋律。", time: "黃昏" },
+        { title: "想見你想見你想見你", artist: "八三夭", reason: "記憶點強的中文歌。", time: "夜晚" },
+        { title: "七里香", artist: "周杰倫", reason: "適合跟著哼唱的中文歌。", time: "兜風" }
+      ],
+      "英文歌": [
+        { title: "Cardigan", artist: "Taylor Swift", reason: "溫柔敘事的英文代表作。", time: "日常" },
+        { title: "Photograph", artist: "Ed Sheeran", reason: "木吉他伴奏穩定的英文歌。", time: "日常" },
+        { title: "Yellow", artist: "Coldplay", reason: "經典陪伴系英文曲。", time: "通勤" },
+        { title: "Lover", artist: "Taylor Swift", reason: "柔和甜美的英文節奏。", time: "午後" },
+        { title: "Stick Season", artist: "Noah Kahan", reason: "公路與日常都很有代入感。", time: "移動" },
+        { title: "Riptide", artist: "Vance Joy", reason: "輕快好記的英文民謠。", time: "散步" },
+        { title: "Golden Hour", artist: "JVKE", reason: "陽光感十足的英文流行。", time: "黃昏" },
+        { title: "Viva La Vida", artist: "Coldplay", reason: "節奏俐落的英文經典。", time: "開機" },
+        { title: "Count on Me", artist: "Bruno Mars", reason: "乾淨律動的英文打氣歌。", time: "白天" },
+        { title: "Perfect", artist: "Ed Sheeran", reason: "暖心耐聽的英文抒情。", time: "夜晚" }
+      ],
+      "純音樂": [
+        { title: "Late Night Library", artist: "Clara Lin", reason: "乾淨鋼琴底噪，干擾低。", time: "專注" },
+        { title: "Alpha Waves", artist: "Stillness", reason: "極簡氛圍聲響，維持清醒。", time: "閱讀" },
+        { title: "Glass Desk", artist: "Atlas Keys", reason: "平穩和弦推進。", time: "寫作" },
+        { title: "Foggy Harbor", artist: "Nordic Mist", reason: "空靈環境配樂。", time: "通勤" },
+        { title: "Driftwood", artist: "Stillness", reason: "留白充足的純音。", time: "放空" },
+        { title: "Cloud Horizon", artist: "Sora Lab", reason: "輕盈氛圍音色。", time: "午後" },
+        { title: "Dewdrop Chimes", artist: "Sora Lab", reason: "清脆不刺耳的晨間純音。", time: "早晨" },
+        { title: "Zenith Piano", artist: "Mori Piano", reason: "低音量鋼琴，安定心神。", time: "靜心" },
+        { title: "Bossa Trio", artist: "Kuroda Trio", reason: "輕快爵士三件組。", time: "咖啡廳" },
+        { title: "Horizon Synth", artist: "Apex Pulse", reason: "開闊感十足的純電音。", time: "旅行" }
+      ],
+      "演奏曲": [
+        { title: "Muted Acoustic", artist: "Harbor Strings", instrumentTag: "木吉他", reason: "指法乾淨，適合專注。", time: "專注" },
+        { title: "Cello Focus", artist: "Elena Rost", instrumentTag: "大提琴", reason: "沉穩弦樂音色。", time: "深夜" },
+        { title: "Rain on Nylon", artist: "Mateo Silva", instrumentTag: "古典吉他", reason: "尼龍弦溫潤耐聽。", time: "雨天" },
+        { title: "Flute in Clover", artist: "Kaze Note", instrumentTag: "長笛", reason: "空氣感十足的吹奏。", time: "散步" },
+        { title: "Acoustic Sunrise", artist: "Leo Chen", instrumentTag: "木吉他", reason: "陽光感刷扣。", time: "早晨" },
+        { title: "Warm Upright Piano", artist: "Tape Lab", instrumentTag: "直立鋼琴", reason: "木頭顆粒感明顯。", time: "寫作" },
+        { title: "Soft Tenor", artist: "Velvet Brass", instrumentTag: "薩克斯風", reason: "慵懶管樂提振靈感。", time: "午後" },
+        { title: "Harp Reflections", artist: "Aria Moon", instrumentTag: "豎琴", reason: "晶瑩撥弦安定情緒。", time: "治癒" },
+        { title: "Surf Guitar Echo", artist: "Mateo Silva", instrumentTag: "電吉他", reason: "旅行感十足的殘響。", time: "兜風" },
+        { title: "Calm Harp Notes", artist: "Aria Moon", instrumentTag: "豎琴", reason: "乾淨泛音降低焦慮。", time: "考前" }
+      ]
+    };
+
+    const MOOD_META = [
+      { id: "study", label: "熬夜讀書", emoji: "📚", ambientType: "lofi-pad", ambientLabel: "深夜專注墊底音", genreDirection: "英文 Lo-fi / Indie、中文專注輕歌、純音樂、演奏曲", vibe: "降低干擾、維持穩定呼吸與專注力，適合背單字、刷題與趕報告。" },
+      { id: "rain", label: "下雨天通勤", emoji: "🌧️", ambientType: "soft-rain", ambientLabel: "輕柔雨聲白噪音", genreDirection: "英文 City Pop / R&B、中文雨天民謠、室內純音樂、演奏曲", vibe: "帶點濕潤空氣與車窗水珠的電影感，讓通勤等待變成小旅行。" },
+      { id: "walk", label: "放空散步", emoji: "🌿", ambientType: "soft-rain", ambientLabel: "自然微風雨聲", genreDirection: "英文 Indie Folk、中文自然系、環境純音樂、演奏曲", vibe: "把通知關掉、讓神經降速，適合午休、河堤散步或週末放空。" },
+      { id: "sprint", label: "運動衝刺", emoji: "🏃", ambientType: "pulse-pad", ambientLabel: "節奏脈動墊底音", genreDirection: "英文 Synth-Pop / EDM、中文熱血節奏、動感純音樂、演奏曲", vibe: "高能量與明確 BPM，適合操場跑圈、熱身跳繩或體育課衝刺。" },
+      { id: "party", label: "派對聚會", emoji: "🎉", ambientType: "pulse-pad", ambientLabel: "派對暖場脈動音", genreDirection: "英文 Nu-Disco / Pop、中文歡樂合唱、派對純音樂、演奏曲", vibe: "明亮、有感染力又好跟唱，適合班級慶功、生日聚會或露營。" },
+      { id: "healing", label: "失戀治癒", emoji: "🩹", ambientType: "lofi-pad", ambientLabel: "溫暖治癒和弦", genreDirection: "英文 Healing Ballad、中文陪伴系、鋼琴純音樂、演奏曲", vibe: "不強迫你立刻振作，而是溫柔接住情緒，慢慢把心裡的結解開。" },
+      { id: "morning", label: "早晨開機", emoji: "☀️", ambientType: "pulse-pad", ambientLabel: "晨光喚醒律動", genreDirection: "英文 Indie Pop、中文元氣晨曲、明亮純音樂、演奏曲", vibe: "像拉開窗簾的第一道陽光，節奏清爽不吵鬧，幫你切換到上學模式。" },
+      { id: "emo", label: "深夜emo", emoji: "🌙", ambientType: "lofi-pad", ambientLabel: "夜色低頻墊底音", genreDirection: "英文 Bedroom Pop / R&B、中文深夜抒情、暗色純音樂、演奏曲", vibe: "適合半夜看著天花板、回想這陣子的成長與遺憾，安靜但有陪伴感。" },
+      { id: "cafe", label: "咖啡廳寫作", emoji: "☕", ambientType: "lofi-pad", ambientLabel: "咖啡館暖音墊底", genreDirection: "英文 Jazz-Hop / Indie、中文文藝小品、爵士純音樂、演奏曲", vibe: "像坐在靠窗木桌旁敲鍵盤、寫專題報告或畫插畫，節奏俐落。" },
+      { id: "roadtrip", label: "公路旅行", emoji: "🛣️", ambientType: "pulse-pad", ambientLabel: "海岸巡航脈動音", genreDirection: "英文 Indie Rock / Synth、中文兜風歌、開闊純音樂、演奏曲", vibe: "車窗搖下一半、海風吹進來，適合畢業旅行、騎車看海或長途移動。" },
+      { id: "exam", label: "考前靜心", emoji: "🧘", ambientType: "lofi-pad", ambientLabel: "呼吸安定墊底音", genreDirection: "英文 Calm Acoustic、中文安定系、冥想純音樂、演奏曲", vibe: "在考試前 30 分鐘把心跳放慢，不刺激、不催促，找回自己的節奏。" }
+    ];
+
+    const MOODS = MOOD_META.map((meta) => {
+      const tracks = [];
+      ["中文歌", "英文歌", "純音樂", "演奏曲"].forEach((style) => {
+        COMMON_POOL[style].forEach((item, i) => {
+          tracks.push({
+            id: `${meta.id}-${style}-${i + 1}`,
+            title: `${item.title}（${meta.label}版）`,
+            artist: item.artist,
+            style,
+            instrumentTag: item.instrumentTag || "",
+            reason: `適合「${meta.label}」情境：${item.reason}`,
+            time: item.time,
+            moodLabel: meta.label
+          });
+        });
+      });
+      return { ...meta, tracks };
+    });
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    const state = {
+      selectedMoodId: "emo",
+      selectedStyle: "全部",
+      appliedMoodId: "emo",
+      appliedStyle: "全部",
+      currentBatch: [],
+      batchIndexByKey: {},
+      favorites: loadFavorites(),
+      ambientEnabled: false
+    };
+
+    const ambientEngine = (() => {
+      let ctx = null, masterGain = null, nodes = [], timer = null;
+      function cleanup() {
+        if (timer) { clearInterval(timer); timer = null; }
+        nodes.forEach((n) => { try { if (n.stop) n.stop(); if (n.disconnect) n.disconnect(); } catch (e) {} });
+        nodes = [];
+      }
+      function start(mood) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          if (!ctx) {
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.08, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") ctx.resume();
+          cleanup();
+          const playChord = () => {
+            if (!ctx || !state.ambientEnabled) return;
+            const freqs = mood.ambientType === "pulse-pad" ? [220, 277.18, 329.63] : [174.61, 220, 261.63];
+            const t = ctx.currentTime;
+            freqs.forEach((f) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = mood.ambientType === "pulse-pad" ? "triangle" : "sine";
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.05, t + 0.3);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 2.2);
+              osc.connect(g); g.connect(masterGain); osc.start(t); osc.stop(t + 2.3);
+              nodes.push(osc, g);
+            });
+          };
+          playChord();
+          timer = setInterval(playChord, 2300);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function stop() { cleanup(); }
+      return { start, stop };
+    })();
+
+    const moodButtonsEl = document.getElementById("mood-buttons");
+    const genreButtonsEl = document.getElementById("genre-buttons");
+    const selectionSummaryEl = document.getElementById("selection-summary");
+    const pendingChangeBadgeEl = document.getElementById("pending-change-badge");
+    const tracksGridEl = document.getElementById("tracks-grid");
+    const favoritesListEl = document.getElementById("favorites-list");
+    const savedCountBadgeEl = document.getElementById("saved-count-badge");
+
+    function getMoodById(id) { return MOODS.find((m) => m.id === id) || MOODS[0]; }
+
+    function getPool(moodId, style) {
+      const mood = getMoodById(moodId);
+      if (style === "全部") return mood.tracks;
+      return mood.tracks.filter((t) => t.style === style);
+    }
+
+    function pickBatch(moodId, style) {
+      const pool = getPool(moodId, style);
+      const key = `${moodId}::${style}`;
+      const total = Math.max(1, Math.ceil(pool.length / PAGE_SIZE));
+      const nextIdx = ((state.batchIndexByKey[key] ?? -1) + 1) % total;
+      state.batchIndexByKey[key] = nextIdx;
+      const rotated = [...pool.slice(nextIdx * PAGE_SIZE), ...pool.slice(0, nextIdx * PAGE_SIZE)];
+      return { batch: rotated.slice(0, Math.min(pool.length, PAGE_SIZE)), batchNum: nextIdx + 1, total };
+    }
+
+    function renderMoodButtons() {
+      moodButtonsEl.innerHTML = "";
+      MOODS.forEach((mood) => {
+        const active = mood.id === state.selectedMoodId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition cursor-pointer ${active ? "themed-pill-active" : "bg-white text-[var(--text-main)] border-[var(--border)] hover:bg-[var(--surface-soft)]"}`;
+        btn.innerHTML = `<span>${mood.emoji}</span><span class="truncate">${mood.label}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedMoodId = mood.id;
+          document.body.setAttribute("data-mood", mood.id);
+          renderMoodButtons();
+          renderSelectionBar();
+          if (state.ambientEnabled) ambientEngine.start(mood);
+        });
+        moodButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderGenreButtons() {
+      genreButtonsEl.innerHTML = "";
+      STYLES.forEach((style) => {
+        const active = style === state.selectedStyle;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${active ? "themed-pill-active" : "bg-white text-[var(--text-sub)] border-[var(--border)] hover:text-[var(--text-main)]"}`;
+        btn.textContent = style;
+        btn.addEventListener("click", () => {
+          state.selectedStyle = style;
+          renderGenreButtons();
+          renderSelectionBar();
+        });
+        genreButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderSelectionBar() {
+      const mood = getMoodById(state.selectedMoodId);
+      selectionSummaryEl.textContent = `${mood.emoji} ${mood.label} × ${state.selectedStyle}`;
+      const changed = state.selectedMoodId !== state.appliedMoodId || state.selectedStyle !== state.appliedStyle;
+      pendingChangeBadgeEl.classList.toggle("hidden", !changed);
+    }
+
+    function isFavorite(id) { return state.favorites.some((f) => f.id === id); }
+
+    function toggleFavorite(track) {
+      if (isFavorite(track.id)) {
+        state.favorites = state.favorites.filter((f) => f.id !== track.id);
+      } else {
+        state.favorites.unshift(track);
+      }
+      saveFavorites(state.favorites);
+      renderFavorites();
+      renderTracks();
+    }
+
+    function renderTracks() {
+      tracksGridEl.innerHTML = "";
+      state.currentBatch.forEach((track, i) => {
+        const fav = isFavorite(track.id);
+        const card = document.createElement("article");
+        card.className = "themed-card rounded-2xl p-5 flex flex-col justify-between gap-4 animate-pop";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[var(--surface-soft)] text-[var(--text-sub)]">#${i + 1}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full themed-soft-badge">${track.style}</span>
+                ${track.instrumentTag ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-soft)] text-[var(--text-sub)]">${track.instrumentTag}</span>` : ""}
+              </div>
+              <button type="button" class="fav-btn text-xl leading-none px-2 py-1 rounded-xl hover:bg-[var(--surface-soft)] cursor-pointer">${fav ? "❤️" : "🤍"}</button>
+            </div>
+            <h3 class="text-lg font-extrabold text-[var(--text-main)]">${track.title}</h3>
+            <p class="text-sm font-medium text-[var(--text-sub)] mb-2">${track.artist}</p>
+            <p class="text-sm text-[var(--text-main)]/85 leading-relaxed">${track.reason}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-sub)]">
+            <span>🕒 ${track.time}</span>
+            <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(track.title + " " + track.artist)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold bg-[var(--surface-soft)] text-[var(--accent)]">▶ YouTube 搜尋</a>
+          </div>
+        `;
+        card.querySelector(".fav-btn").addEventListener("click", () => toggleFavorite(track));
+        tracksGridEl.appendChild(card);
+      });
+    }
+
+    function renderFavorites() {
+      savedCountBadgeEl.textContent = `${state.favorites.length} 首`;
+      const hasFav = state.favorites.length > 0;
+      document.getElementById("btn-copy-favorites").classList.toggle("hidden", !hasFav);
+      document.getElementById("btn-clear-favorites").classList.toggle("hidden", !hasFav);
+      favoritesListEl.innerHTML = hasFav ? "" : `<div class="rounded-2xl border border-dashed border-[var(--border)] p-5 text-center text-xs text-[var(--text-sub)]">目前還沒有收藏歌單，按任一張卡片的 🤍 就能加入這裡。</div>`;
+      state.favorites.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "rounded-2xl bg-[var(--surface-soft)]/70 border border-[var(--border)] p-3.5 flex items-start justify-between gap-3";
+        row.innerHTML = `<div class="min-w-0"><div class="text-sm font-bold truncate">${item.title}</div><div class="text-xs text-[var(--text-sub)] truncate">${item.artist} · ${item.style}</div><span class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-[var(--accent)]">${item.moodLabel}</span></div><button type="button" class="remove-fav text-xs font-semibold text-rose-500 hover:underline cursor-pointer">移除</button>`;
+        row.querySelector(".remove-fav").addEventListener("click", () => {
+          state.favorites = state.favorites.filter((f) => f.id !== item.id);
+          saveFavorites(state.favorites);
+          renderFavorites();
+          renderTracks();
+        });
+        favoritesListEl.appendChild(row);
+      });
+    }
+
+    function generatePlaylist() {
+      state.appliedMoodId = state.selectedMoodId;
+      state.appliedStyle = state.selectedStyle;
+      const mood = getMoodById(state.appliedMoodId);
+      document.body.setAttribute("data-mood", mood.id);
+      const { batch, batchNum, total } = pickBatch(mood.id, state.appliedStyle);
+      state.currentBatch = batch;
+
+      document.getElementById("current-mood-emoji").textContent = mood.emoji;
+      document.getElementById("current-mood-title").textContent = mood.label;
+      document.getElementById("current-genre-tag").textContent = state.appliedStyle;
+      document.getElementById("current-set-label").textContent = `第 ${batchNum} / ${total} 組 · 顯示 ${batch.length} 首`;
+      document.getElementById("current-vibe").textContent = mood.vibe;
+      document.getElementById("current-genre-direction").textContent = mood.genreDirection;
+
+      renderSelectionBar();
+      renderTracks();
+    }
+
+    function copyText(text, feedbackId) {
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      const el = document.getElementById(feedbackId);
+      el.textContent = ok ? "✓ 已複製到剪貼簿！" : "請手動選取複製內容";
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2000);
+    }
+
+    document.getElementById("btn-generate").addEventListener("click", generatePlaylist);
+    document.getElementById("btn-shuffle").addEventListener("click", generatePlaylist);
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      const mood = getMoodById(state.appliedMoodId);
+      const lines = [`【${mood.emoji} ${mood.label} × ${state.appliedStyle}】`, ...state.currentBatch.map((t, i) => `${i + 1}. ${t.title} - ${t.artist}（${t.style}）`)];
+      copyText(lines.join("\n"), "copy-feedback");
+    });
+    document.getElementById("btn-copy-favorites").addEventListener("click", () => {
+      const lines = ["【我的收藏歌單】", ...state.favorites.map((t, i) => `${i + 1}. ${t.title} - ${t.artist}（${t.moodLabel}）`)];
+      copyText(lines.join("\n"), "fav-copy-feedback");
+    });
+    document.getElementById("btn-clear-favorites").addEventListener("click", () => {
+      state.favorites = [];
+      saveFavorites(state.favorites);
+      renderFavorites();
+      renderTracks();
+    });
+    document.getElementById("btn-ambient").addEventListener("click", () => {
+      const mood = getMoodById(state.selectedMoodId);
+      if (!state.ambientEnabled) {
+        state.ambientEnabled = ambientEngine.start(mood);
+      } else {
+        ambientEngine.stop();
+        state.ambientEnabled = false;
+      }
+      document.getElementById("ambient-icon").textContent = state.ambientEnabled ? "🔊" : "🔇";
+      document.getElementById("ambient-label").textContent = state.ambientEnabled ? `氛圍音：${mood.ambientLabel}` : "氛圍音：關閉";
+    });
+
+    document.body.setAttribute("data-mood", state.selectedMoodId);
+    renderMoodButtons();
+    renderGenreButtons();
+    renderFavorites();
+    generatePlaylist();
+  </script>
+</body>
+</html>
